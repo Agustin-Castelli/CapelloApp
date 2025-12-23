@@ -277,6 +277,155 @@
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
 
+
+/* ============================================
+   BOTÓN FINALIZAR SERVICIO
+   ============================================ */
+
+.formulario-container .finalizar-section {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 2px dashed rgba(44, 95, 93, 0.2);
+}
+
+.formulario-container .btn-finalizar {
+    width: 100%;
+    padding: 18px 24px;
+    background: #6FA498;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+    .formulario-container .btn-finalizar svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .formulario-container .btn-finalizar:active {
+        transform: scale(0.98);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+/* ============================================
+   MODAL DE CONFIRMACIÓN
+   ============================================ */
+
+.formulario-container .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.formulario-container .modal-container-confirm {
+    background: white;
+    border-radius: 20px;
+    max-width: 450px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.formulario-container .modal-header {
+    padding: 24px 24px 16px 24px;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+    .formulario-container .modal-header h3 {
+        margin: 0;
+        color: #2C5F5D;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+.formulario-container .modal-body {
+    padding: 24px;
+}
+
+    .formulario-container .modal-body p {
+        margin: 0 0 16px 0;
+        color: #4B5563;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+        .formulario-container .modal-body p:last-child {
+            margin-bottom: 0;
+        }
+
+.formulario-container .modal-warning {
+    background: rgba(111, 164, 152, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+    color: #2C5F5D;
+    font-weight: 600;
+}
+
+.formulario-container .modal-footer {
+    display: flex;
+    gap: 12px;
+    padding: 20px 24px;
+    border-top: 1px solid #E5E7EB;
+}
+
+.formulario-container .btn-modal-cancelar,
+.formulario-container .btn-modal-confirmar {
+    flex: 1;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.formulario-container .btn-modal-cancelar {
+    background: #F3F4F6;
+    color: #6B7280;
+}
+
+    .formulario-container .btn-modal-cancelar:hover {
+        background: #E5E7EB;
+    }
+
+.formulario-container .btn-modal-confirmar {
+    background: #6FA498;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+    .formulario-container .btn-modal-confirmar:hover:not(:disabled) {
+        background: #5E8E82;
+    }
+
+    .formulario-container .btn-modal-confirmar:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+
 /* ============================================
    RESPONSIVE - TABLETS
    ============================================ */
@@ -329,6 +478,21 @@
         padding: 20px 32px;
         font-size: 22px;
     }
+
+    .formulario-container .finalizar-section {
+        margin-top: 40px;
+        padding-top: 32px;
+    }
+
+    .formulario-container .btn-finalizar {
+        padding: 20px 32px;
+        font-size: 20px;
+    }
+
+        .formulario-container .btn-finalizar svg {
+            width: 32px;
+            height: 32px;
+        }
 }
 
 @media (max-width: 580px) {

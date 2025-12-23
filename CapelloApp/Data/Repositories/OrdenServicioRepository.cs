@@ -218,5 +218,22 @@ namespace CapelloApp.Data.Repositories
 
             return await connection.QueryAsync<OrdenServicioDto>(query);
         }
+
+        public async Task<bool> MarcarComoTerminadoAsync(int cemcbt, int nrocbt)
+        {
+            using var connection = new SqlConnection(_connectionString);
+
+            var query = @"
+        UPDATE OrdenServicio 
+        SET servicioTerminado = 'S'
+        WHERE cemcbt = @Cemcbt AND nrocbt = @Nrocbt";
+
+            var rowsAffected = await connection.ExecuteAsync(
+                query,
+                new { Cemcbt = cemcbt, Nrocbt = nrocbt }
+            );
+
+            return rowsAffected > 0;
+        }
     }
 }

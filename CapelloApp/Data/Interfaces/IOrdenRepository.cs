@@ -16,5 +16,6 @@ namespace CapelloApp.Data.Interfaces
         Task<bool> UpdateAsync(OrdenServicioUpdateDto dto);
         Task<IEnumerable<Cliente>> GetAllClientesAsync();
         Task<IEnumerable<OrdenServicioDto>> GetServiciosAnterioresAsync();
+        Task<bool> MarcarComoTerminadoAsync(int cemcbt, int nrocbt);
     }
 }

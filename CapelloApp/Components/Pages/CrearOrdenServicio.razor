@@ -116,7 +116,6 @@
                 }
 
                 <!-- Botones de subformularios (solo en modo edición) -->
-                <!-- Botones de subformularios (solo en modo edición) -->
                 @if (EsModoEdicion)
                 {
                     <div class="subform-buttons">
@@ -166,8 +165,49 @@
                         Cancelar
                     </button>
                 </div>
+
+                <!-- Botón Finalizar Servicio (solo en modo edición y si está pendiente) -->
+                @if (EsModoEdicion && !esServicioTerminado)
+                {
+                    <div class="finalizar-section">
+                        <button type="button" class="btn-finalizar" @onclick="AbrirModalFinalizar">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            Finalizar Servicio Técnico
+                        </button>
+                    </div>
+                }
             </div>
         </EditForm>
+
+        <!-- Modal Confirmar Finalización -->
+        @if (mostrarModalFinalizar)
+        {
+            <div class="modal-overlay">
+                <div class="modal-container-confirm">
+                    <div class="modal-header">
+                        <h3>Confirmar Finalización</h3>
+                    </div>
+                    <div class="modal-body">
+                        <p>¿Está seguro que desea marcar este servicio técnico como <strong>finalizado</strong>?</p>
+                        <p class="modal-warning">Esta acción moverá el servicio a "Servicios Anteriores".</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-modal-cancelar" @onclick="CerrarModalFinalizar">
+                            Cancelar
+                        </button>
+                        <button type="button" class="btn-modal-confirmar" @onclick="FinalizarServicio" disabled="@isFinalizando">
+                            @if (isFinalizando)
+                            {
+                                <span class="spinner-sm"></span>
+                            }
+                            Sí, Finalizar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
     }
 </div>
 
@@ -183,6 +223,9 @@
     private bool isLoading = true;
     private bool isSaving = false;
     private string mensajeError = string.Empty;
+    private bool mostrarModalFinalizar = false;
+    private bool isFinalizando = false;
+    private bool esServicioTerminado = false;
 
     private bool EsModoEdicion => Cemcbt > 0 && Nrocbt > 0;
 
@@ -220,6 +263,9 @@
                         NumSerieMotor = orden.NumSerieMotor,
                         TipoServicio = orden.TipoServicio
                     };
+
+                    // Verificar si el servicio ya está terminado
+                    esServicioTerminado = orden.ServicioTerminado == "S";
                 }
                 else
                 {
@@ -311,6 +357,47 @@
         Navigation.NavigateTo("/listado-orden-servicio");
     }
 
+    private void AbrirModalFinalizar()
+    {
+        mostrarModalFinalizar = true;
+    }
+
+    private void CerrarModalFinalizar()
+    {
+        mostrarModalFinalizar = false;
+    }
+
+    private async Task FinalizarServicio()
+    {
+        isFinalizando = true;
+        mensajeError = string.Empty;
+
+        try
+        {
+            var resultado = await OrdenServicioService.MarcarComoTerminadoAsync(Cemcbt, Nrocbt);
+
+            if (resultado)
+            {
+                // Redirigir al listado de servicios pendientes
+                Navigation.NavigateTo("/listado-orden-servicio");
+            }
+            else
+            {
+                mensajeError = "No se pudo finalizar el servicio técnico";
+                CerrarModalFinalizar();
+            }
+        }
+        catch (Exception ex)
+        {
+            mensajeError = $"Error al finalizar el servicio: {ex.Message}";
+            CerrarModalFinalizar();
+        }
+        finally
+        {
+            isFinalizando = false;
+        }
+    }
+
     // Modelo interno del formulario
     private class FormularioModel
     {
@@ -334,9 +421,10 @@
     }
 
     private void IrAMaterialesUtilizados()
-{
-    Navigation.NavigateTo($"/materiales-utilizados/{Cemcbt}/{Nrocbt}");
-}
+    {
+        Navigation.NavigateTo($"/materiales-utilizados/{Cemcbt}/{Nrocbt}");
+    }
+
     private void IrAServicioRealizado()
     {
         Navigation.NavigateTo($"/servicio-realizado/{Cemcbt}/{Nrocbt}");

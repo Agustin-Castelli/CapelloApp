@@ -80,5 +80,12 @@ namespace CapelloApp.Services
             if (dto.IdCliente <= 0)
                 throw new ArgumentException("Debe seleccionar un cliente");
         }
+        public async Task<bool> MarcarComoTerminadoAsync(int cemcbt, int nrocbt)
+        {
+            if (cemcbt <= 0 || nrocbt <= 0)
+                throw new ArgumentException("Los datos de la orden de servicio son inválidos");
+
+            return await _repository.MarcarComoTerminadoAsync(cemcbt, nrocbt);
+        }
     }
 }
