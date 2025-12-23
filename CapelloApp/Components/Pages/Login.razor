@@ -1,0 +1,98 @@
+﻿@page "/login"
+@using CapelloApp.Services.Interfaces
+@using CapelloApp.Data.Models
+@inject IAuthService AuthService
+@inject NavigationManager Navigation
+
+<PageTitle>Iniciar Sesión - Capello ST</PageTitle>
+
+<div class="login-container">
+    <div class="login-content">
+        <!-- Logo y título -->
+        <div class="login-header">
+            <img src="images/logo-softcrates.png" alt="Softcrates" class="login-logo" />
+            <h1 class="login-title">Iniciar Sesión</h1>
+            <p class="login-subtitle">Sistema de Servicios Técnicos</p>
+        </div>
+
+        <!-- Formulario -->
+        <EditForm Model="@loginModel" OnValidSubmit="IniciarSesion" class="login-form">
+            <DataAnnotationsValidator />
+
+            <!-- Usuario -->
+            <div class="form-group">
+                <label for="usuario">Usuario</label>
+                <InputText id="usuario" @bind-Value="loginModel.Usuario" placeholder="Ingrese su usuario" />
+                <ValidationMessage For="@(() => loginModel.Usuario)" />
+            </div>
+
+            <!-- Contraseña -->
+            <div class="form-group">
+                <label for="contraseña">Contraseña</label>
+                <InputText id="contraseña" type="password" @bind-Value="loginModel.Contraseña" placeholder="Ingrese su contraseña" />
+                <ValidationMessage For="@(() => loginModel.Contraseña)" />
+            </div>
+
+            <!-- Mensaje de error -->
+            @if (!string.IsNullOrEmpty(mensajeError))
+            {
+                <div class="error-message">
+                    @mensajeError
+                </div>
+            }
+
+            <!-- Botón de login -->
+            <button type="submit" class="btn-login" disabled="@isLoading">
+                @if (isLoading)
+                {
+                    <span class="spinner-sm"></span>
+                }
+                Ingresar
+            </button>
+
+            <!-- Botón volver -->
+            <button type="button" class="btn-volver-login" @onclick="Volver">
+                Volver
+            </button>
+        </EditForm>
+    </div>
+</div>
+
+@code {
+    private LoginDto loginModel = new();
+    private bool isLoading = false;
+    private string mensajeError = string.Empty;
+
+    private async Task IniciarSesion()
+    {
+        isLoading = true;
+        mensajeError = string.Empty;
+
+        try
+        {
+            var resultado = await AuthService.LoginAsync(loginModel);
+
+            if (resultado)
+            {
+                Navigation.NavigateTo("/listado-orden-servicio");
+            }
+            else
+            {
+                mensajeError = "Usuario o contraseña incorrectos";
+            }
+        }
+        catch (Exception ex)
+        {
+            mensajeError = $"Error al iniciar sesión: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void Volver()
+    {
+        Navigation.NavigateTo("/");
+    }
+}

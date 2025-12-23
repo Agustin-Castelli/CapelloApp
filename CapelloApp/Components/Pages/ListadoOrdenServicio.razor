@@ -1,0 +1,114 @@
+﻿@page "/listado-orden-servicio"
+@using CapelloApp.Services
+@using CapelloApp.Data.Models
+@using CapelloApp.Services.Interfaces
+@inject IOrdenServicioService OrdenServicioService
+@inject NavigationManager Navigation
+
+<PageTitle>Servicios Técnicos</PageTitle>
+
+<div class="listado-container">
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <img src="images/logo-softcrates.png" alt="Softcrates" />
+        </div>
+        <div class="header-title">Serv. Pend.</div>
+        <div class="header-badge">Servicio<br/>Tecnico</div>
+    </div>
+
+    <!-- Título Principal -->
+    <div class="main-title">
+        Tocar el equipo al que se realizará el servicio técnico pendiente
+    </div>
+
+    <!-- Loading State -->
+    @if (isLoading)
+    {
+        <div class="loading-container">
+            <div class="spinner"></div>
+            <p>Cargando servicios...</p>
+        </div>
+    }
+    else if (serviciosTecnicos == null || !serviciosTecnicos.Any())
+    {
+        <div class="empty-state">
+            <p>No hay servicios técnicos pendientes.</p>
+        </div>
+    }
+    else
+    {
+        <!-- Tabla Grid -->
+        <div class="st-grid">
+            <!-- Headers -->
+            <div class="grid-header">
+                <div class="grid-col">Dominio</div>
+                <div class="grid-col">Numero Serie</div>
+                <div class="grid-col">Cliente</div>
+            </div>
+
+            <!-- Filas de datos -->
+            @foreach (var servicio in serviciosTecnicos)
+            {
+                <div class="grid-row" @onclick="() => EditarServicio(servicio.Cemcbt, servicio.Nrocbt)">
+                    <div class="grid-cell">@servicio.Dominio</div>
+                    <div class="grid-cell">@servicio.NumeroSerie</div>
+                    <div class="grid-cell">@servicio.Cliente</div>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Botones de acción -->
+    <div class="action-buttons">
+        <button class="btn-nuevo-st" @onclick="NuevoServicio">
+            NUEVO ST
+        </button>
+        <button class="btn-st-ant" @onclick="ServiciosAnteriores">
+            ST Ant
+        </button>
+    </div>
+</div>
+
+@code {
+    private IEnumerable<OrdenServicioDto>? serviciosTecnicos;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CargarServicios();
+    }
+
+    private async Task CargarServicios()
+    {
+        isLoading = true;
+        try
+        {
+            serviciosTecnicos = await OrdenServicioService.ObtenerServiciosTecnicosAsync();
+        }
+        catch (Exception ex)
+        {
+            // TODO: Implementar manejo de errores (toast, modal, etc)
+            Console.WriteLine($"Error al cargar servicios: {ex.Message}");
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void NuevoServicio()
+    {
+        Navigation.NavigateTo("/orden-servicio/nuevo");
+    }
+
+    private void EditarServicio(int cemcbt, int nrocbt)
+    {
+        Navigation.NavigateTo($"/orden-servicio/editar/{cemcbt}/{nrocbt}");
+    }
+
+    private void ServiciosAnteriores()
+    {
+        Navigation.NavigateTo("/servicios-anteriores");
+    }
+}

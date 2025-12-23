@@ -1,0 +1,343 @@
+﻿/* ============================================
+   SERVICIO REALIZADO - MOBILE/TABLET
+   ============================================ */
+
+.servicio-realizado-container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #9BC4BC 0%, #B8D4CE 100%);
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+    /* ============================================
+   HEADER
+   ============================================ */
+
+    .servicio-realizado-container .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 24px;
+        background: transparent;
+    }
+
+    .servicio-realizado-container .logo img {
+        height: 60px;
+        width: auto;
+    }
+
+    .servicio-realizado-container .header-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #2C5F5D;
+        letter-spacing: -0.5px;
+        flex: 1;
+        text-align: center;
+    }
+
+    /* ============================================
+   LOADING
+   ============================================ */
+
+    .servicio-realizado-container .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 24px;
+        color: white;
+    }
+
+    .servicio-realizado-container .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin-servicio 1s linear infinite;
+        margin-bottom: 16px;
+    }
+
+    .servicio-realizado-container .spinner-sm {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin-servicio 1s linear infinite;
+        margin-right: 8px;
+    }
+
+@keyframes spin-servicio {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   FORMULARIO
+   ============================================ */
+
+.servicio-realizado-container .form-content {
+    flex: 1;
+    padding: 20px 24px 24px 24px;
+}
+
+.servicio-realizado-container .campos-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.servicio-realizado-container .campo-item {
+    display: flex;
+    flex-direction: column;
+}
+
+    .servicio-realizado-container .campo-item label {
+        color: #2C5F5D;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .servicio-realizado-container .campo-item input,
+    .servicio-realizado-container .campo-item textarea {
+        background: #7A9FB5;
+        border: none;
+        border-radius: 8px;
+        padding: 16px 12px;
+        font-size: 15px;
+        color: white;
+        font-weight: 500;
+        font-family: 'Roboto', 'Segoe UI', sans-serif;
+    }
+
+        .servicio-realizado-container .campo-item input::placeholder,
+        .servicio-realizado-container .campo-item textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .servicio-realizado-container .campo-item input:focus,
+        .servicio-realizado-container .campo-item textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(127, 184, 168, 0.5);
+        }
+
+    .servicio-realizado-container .campo-item textarea {
+        resize: vertical;
+        min-height: 150px;
+    }
+
+/* ============================================
+   MENSAJES
+   ============================================ */
+
+.servicio-realizado-container .error-message {
+    background: rgba(193, 123, 123, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    color: #8B3A3A;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.servicio-realizado-container .success-message {
+    background: rgba(127, 184, 168, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    color: #2C5F5D;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ============================================
+   BOTONES DE NAVEGACIÓN (4 BOTONES)
+   ============================================ */
+
+.servicio-realizado-container .nav-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.servicio-realizado-container .nav-btn {
+    background: #7FB8A8;
+    border: none;
+    border-radius: 16px;
+    padding: 18px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    color: white;
+}
+
+    .servicio-realizado-container .nav-btn.active {
+        background: #5A8276;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        transform: scale(1.05);
+    }
+
+    .servicio-realizado-container .nav-btn:not(.active):active {
+        transform: scale(0.96);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .servicio-realizado-container .nav-btn svg {
+        width: 36px;
+        height: 36px;
+        color: white;
+        stroke-width: 2;
+    }
+
+    .servicio-realizado-container .nav-btn span {
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+/* ============================================
+   BOTONES PRINCIPALES
+   ============================================ */
+
+.servicio-realizado-container .action-buttons {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.servicio-realizado-container .btn-guardar,
+.servicio-realizado-container .btn-volver {
+    flex: 1;
+    padding: 18px 24px;
+    border: none;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.servicio-realizado-container .btn-guardar {
+    background: #7FB8A8;
+    color: white;
+}
+
+    .servicio-realizado-container .btn-guardar:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .servicio-realizado-container .btn-guardar:not(:disabled):active {
+        transform: scale(0.96);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+.servicio-realizado-container .btn-volver {
+    background: #9BC4BC;
+    color: white;
+}
+
+    .servicio-realizado-container .btn-volver:active {
+        transform: scale(0.96);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+/* ============================================
+   RESPONSIVE - TABLETS
+   ============================================ */
+
+@media (min-width: 768px) {
+    .servicio-realizado-container .form-content {
+        padding: 24px 32px 32px 32px;
+    }
+
+    .servicio-realizado-container .campos-section {
+        gap: 24px;
+        margin-bottom: 24px;
+    }
+
+    .servicio-realizado-container .campo-item label {
+        font-size: 15px;
+    }
+
+    .servicio-realizado-container .campo-item input,
+    .servicio-realizado-container .campo-item textarea {
+        padding: 18px 14px;
+        font-size: 16px;
+    }
+
+    .servicio-realizado-container .campo-item textarea {
+        min-height: 180px;
+    }
+
+    .servicio-realizado-container .nav-buttons {
+        gap: 16px;
+        margin: 32px 0;
+    }
+
+    .servicio-realizado-container .nav-btn {
+        padding: 22px 12px;
+    }
+
+        .servicio-realizado-container .nav-btn svg {
+            width: 42px;
+            height: 42px;
+        }
+
+        .servicio-realizado-container .nav-btn span {
+            font-size: 13px;
+        }
+
+    .servicio-realizado-container .action-buttons {
+        gap: 24px;
+        margin-top: 32px;
+    }
+
+    .servicio-realizado-container .btn-guardar,
+    .servicio-realizado-container .btn-volver {
+        padding: 20px 32px;
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 580px) {
+    .servicio-realizado-container .nav-buttons {
+        gap: 8px;
+    }
+
+    .servicio-realizado-container .nav-btn {
+        padding: 14px 6px;
+    }
+
+        .servicio-realizado-container .nav-btn svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .servicio-realizado-container .nav-btn span {
+            font-size: 11px;
+        }
+}

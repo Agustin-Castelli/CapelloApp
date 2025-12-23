@@ -1,0 +1,28 @@
+## Visual Studio
+.vs/
+*.user
+*.suo
+
+## Build results
+bin/
+obj/
+publish/
+
+## .NET
+*.dll
+*.exe
+*.pdb
+
+## MAUI / Mobile
+*.apk
+*.aab
+*.msix
+*.app
+*.ipa
+
+## Logs
+*.log
+
+## OS
+.DS_Store
+Thumbs.db

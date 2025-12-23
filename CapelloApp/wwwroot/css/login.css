@@ -1,0 +1,235 @@
+﻿/* ============================================
+   LOGIN - PÁGINA DE INICIO DE SESIÓN
+   ============================================ */
+
+.login-container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #9BC4BC 0%, #B8D4CE 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+.login-content {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    border-radius: 24px;
+    padding: 40px 32px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* ============================================
+   HEADER DEL LOGIN
+   ============================================ */
+
+.login-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.login-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.login-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2C5F5D;
+    margin: 0;
+}
+
+.login-subtitle {
+    font-size: 14px;
+    color: #6B7280;
+    margin: 0;
+}
+
+/* ============================================
+   FORMULARIO
+   ============================================ */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .form-group label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2C5F5D;
+    }
+
+    .form-group input {
+        padding: 14px 16px;
+        border: 2px solid #E5E7EB;
+        border-radius: 12px;
+        font-size: 16px;
+        color: #2C5F5D;
+        transition: all 0.3s ease;
+    }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #7FB8A8;
+            box-shadow: 0 0 0 3px rgba(127, 184, 168, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #9CA3AF;
+        }
+
+.validation-message {
+    color: #C17B7B;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* ============================================
+   MENSAJES DE ERROR
+   ============================================ */
+
+.error-message {
+    background: rgba(193, 123, 123, 0.1);
+    border: 1px solid rgba(193, 123, 123, 0.3);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #C17B7B;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ============================================
+   BOTONES
+   ============================================ */
+
+.btn-login {
+    padding: 16px 24px;
+    background: #7FB8A8;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+    .btn-login:hover:not(:disabled) {
+        background: #6FA498;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(127, 184, 168, 0.3);
+    }
+
+    .btn-login:active:not(:disabled) {
+        transform: translateY(0);
+    }
+
+    .btn-login:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+.btn-volver-login {
+    padding: 14px 24px;
+    background: #F3F4F6;
+    color: #6B7280;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .btn-volver-login:hover {
+        background: #E5E7EB;
+    }
+
+.spinner-sm {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin-login 1s linear infinite;
+}
+
+@keyframes spin-login {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (min-width: 768px) {
+    .login-content {
+        max-width: 500px;
+        padding: 48px 40px;
+    }
+
+    .login-logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .login-title {
+        font-size: 32px;
+    }
+
+    .login-subtitle {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    .login-content {
+        padding: 32px 24px;
+    }
+
+    .login-title {
+        font-size: 24px;
+    }
+}

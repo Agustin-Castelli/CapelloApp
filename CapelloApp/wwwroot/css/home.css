@@ -1,0 +1,268 @@
+﻿/* ============================================
+   HOME - PANTALLA DE INICIO
+   ============================================ */
+
+.home-container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #9BC4BC 0%, #B8D4CE 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+.home-content {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+/* ============================================
+   LOGO Y TÍTULO DE EMPRESA
+   ============================================ */
+
+.logo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.home-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+}
+
+.company-name {
+    font-size: 48px;
+    font-weight: 700;
+    color: #2C5F5D;
+    margin: 0;
+    letter-spacing: -1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   SECCIÓN DE BIENVENIDA
+   ============================================ */
+
+.welcome-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.system-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: white;
+    margin: 0;
+    line-height: 1.3;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.company-subtitle {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2C5F5D;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+/* ============================================
+   BOTÓN DE INGRESO
+   ============================================ */
+
+.action-section {
+    width: 100%;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.btn-ingresar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 20px 32px;
+    background: #7FB8A8;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 50px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+    .btn-ingresar svg {
+        width: 24px;
+        height: 24px;
+        transition: transform 0.3s ease;
+    }
+
+    .btn-ingresar:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-ingresar:active {
+        transform: translateY(0);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-ingresar:hover svg {
+        transform: translateX(4px);
+    }
+
+/* ============================================
+   VERSIÓN
+   ============================================ */
+
+.version-info {
+    color: rgba(44, 95, 93, 0.6);
+    font-size: 14px;
+    font-weight: 500;
+    animation: fadeIn 0.8s ease-out 0.6s both;
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLETS Y ESCRITORIO
+   ============================================ */
+
+@media (min-width: 768px) {
+    .home-content {
+        gap: 50px;
+        max-width: 600px;
+    }
+
+    .home-logo {
+        width: 150px;
+        height: 150px;
+    }
+
+    .company-name {
+        font-size: 56px;
+    }
+
+    .system-title {
+        font-size: 28px;
+    }
+
+    .company-subtitle {
+        font-size: 36px;
+    }
+
+    .btn-ingresar {
+        padding: 22px 40px;
+        font-size: 22px;
+    }
+
+        .btn-ingresar svg {
+            width: 28px;
+            height: 28px;
+        }
+}
+
+@media (min-width: 1024px) {
+    .home-content {
+        max-width: 700px;
+        gap: 60px;
+    }
+
+    .home-logo {
+        width: 180px;
+        height: 180px;
+    }
+
+    .company-name {
+        font-size: 64px;
+    }
+
+    .system-title {
+        font-size: 32px;
+    }
+
+    .company-subtitle {
+        font-size: 40px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MÓVILES PEQUEÑOS
+   ============================================ */
+
+@media (max-width: 400px) {
+    .home-logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .company-name {
+        font-size: 40px;
+    }
+
+    .system-title {
+        font-size: 20px;
+    }
+
+    .company-subtitle {
+        font-size: 28px;
+    }
+
+    .btn-ingresar {
+        padding: 18px 28px;
+        font-size: 18px;
+    }
+}

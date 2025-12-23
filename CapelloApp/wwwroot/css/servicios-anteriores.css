@@ -1,0 +1,232 @@
+﻿/* ============================================
+   SERVICIOS ANTERIORES - MOBILE/TABLET
+   ============================================ */
+
+.servicios-anteriores-container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #9BC4BC 0%, #B8D4CE 100%);
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+    /* ============================================
+   HEADER
+   ============================================ */
+
+    .servicios-anteriores-container .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 24px;
+        background: transparent;
+    }
+
+    .servicios-anteriores-container .logo img {
+        height: 60px;
+        width: auto;
+    }
+
+    .servicios-anteriores-container .header-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #2C5F5D;
+        letter-spacing: -0.5px;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .servicios-anteriores-container .header-badge {
+        background: #7FB8A8;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    /* ============================================
+   TÍTULO PRINCIPAL
+   ============================================ */
+
+    .servicios-anteriores-container .main-title {
+        color: white;
+        font-size: 26px;
+        font-weight: 700;
+        padding: 32px 24px 24px 24px;
+        line-height: 1.3;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    /* ============================================
+   LOADING & EMPTY STATE
+   ============================================ */
+
+    .servicios-anteriores-container .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 24px;
+        color: white;
+    }
+
+    .servicios-anteriores-container .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin-anteriores 1s linear infinite;
+        margin-bottom: 16px;
+    }
+
+@keyframes spin-anteriores {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.servicios-anteriores-container .empty-state {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 40px 24px;
+    margin: 24px;
+    text-align: center;
+    color: white;
+    font-size: 18px;
+}
+
+/* ============================================
+   GRID DE SERVICIOS
+   ============================================ */
+
+.servicios-anteriores-container .st-grid {
+    flex: 1;
+    padding: 0 24px;
+    margin-bottom: 24px;
+}
+
+.servicios-anteriores-container .grid-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.servicios-anteriores-container .grid-col {
+    color: #2C5F5D;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 12px;
+}
+
+.servicios-anteriores-container .grid-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+    .servicios-anteriores-container .grid-row:active {
+        transform: scale(0.98);
+    }
+
+.servicios-anteriores-container .grid-cell {
+    background: #D9E5E3;
+    border-radius: 8px;
+    padding: 20px 12px;
+    font-size: 15px;
+    color: #2C5F5D;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 70px;
+    word-break: break-word;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================
+   BOTÓN VOLVER
+   ============================================ */
+
+.servicios-anteriores-container .action-buttons {
+    display: flex;
+    padding: 24px;
+    background: transparent;
+}
+
+.servicios-anteriores-container .btn-volver {
+    flex: 1;
+    padding: 18px 24px;
+    border: none;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background: #7FB8A8;
+    color: white;
+}
+
+    .servicios-anteriores-container .btn-volver:active {
+        transform: scale(0.96);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+/* ============================================
+   RESPONSIVE - TABLETS
+   ============================================ */
+
+@media (min-width: 768px) {
+    .servicios-anteriores-container .main-title {
+        font-size: 30px;
+        padding: 40px 32px 32px 32px;
+    }
+
+    .servicios-anteriores-container .st-grid {
+        padding: 0 32px;
+    }
+
+    .servicios-anteriores-container .grid-col {
+        font-size: 18px;
+    }
+
+    .servicios-anteriores-container .grid-cell {
+        font-size: 16px;
+        min-height: 80px;
+        padding: 24px 16px;
+    }
+
+    .servicios-anteriores-container .action-buttons {
+        padding: 32px;
+    }
+
+    .servicios-anteriores-container .btn-volver {
+        padding: 20px 32px;
+        font-size: 22px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .servicios-anteriores-container .grid-row {
+        gap: 12px;
+    }
+
+    .servicios-anteriores-container .grid-cell {
+        min-height: 90px;
+    }
+}

@@ -1,0 +1,624 @@
+﻿/* ============================================
+   MATERIALES UTILIZADOS - MOBILE/TABLET
+   ============================================ */
+
+.materiales-container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #9BC4BC 0%, #B8D4CE 100%);
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+    /* ============================================
+   HEADER
+   ============================================ */
+
+    .materiales-container .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 24px;
+        background: transparent;
+    }
+
+    .materiales-container .logo img {
+        height: 60px;
+        width: auto;
+    }
+
+    .materiales-container .header-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #2C5F5D;
+        letter-spacing: -0.5px;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .materiales-container .header-badge {
+        background: #7FB8A8;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    /* ============================================
+   LOADING
+   ============================================ */
+
+    .materiales-container .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 24px;
+        color: white;
+    }
+
+    .materiales-container .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin-materiales 1s linear infinite;
+        margin-bottom: 16px;
+    }
+
+    .materiales-container .spinner-sm {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin-materiales 1s linear infinite;
+        margin-right: 8px;
+    }
+
+@keyframes spin-materiales {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   CONTENIDO
+   ============================================ */
+
+.materiales-container .form-content {
+    flex: 1;
+    padding: 20px 24px 24px 24px;
+}
+
+/* Botón Agregar Material */
+.materiales-container .agregar-section {
+    margin-bottom: 16px;
+}
+
+.materiales-container .btn-agregar {
+    background: #7FB8A8;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+    .materiales-container .btn-agregar svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .materiales-container .btn-agregar:active {
+        transform: scale(0.96);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+/* Empty State */
+.materiales-container .empty-state {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 40px 24px;
+    text-align: center;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   GRILLA DE MATERIALES
+   ============================================ */
+
+.materiales-container .materiales-grid {
+    margin-bottom: 20px;
+}
+
+.materiales-container .grid-header {
+    display: grid;
+    grid-template-columns: 60px 100px 1fr 100px;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.materiales-container .grid-col {
+    color: #2C5F5D;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px;
+}
+
+.materiales-container .grid-row {
+    display: grid;
+    grid-template-columns: 60px 100px 1fr 100px;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.materiales-container .grid-cell {
+    background: #D9E5E3;
+    border-radius: 8px;
+    padding: 16px 12px;
+    font-size: 14px;
+    color: #2C5F5D;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    word-break: break-word;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.materiales-container .grid-cell-cant,
+.materiales-container .grid-cell-nro {
+    justify-content: center;
+}
+
+.materiales-container .grid-cell-desc {
+    background: #7A9FB5;
+    color: white;
+}
+
+.materiales-container .grid-cell-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    padding: 8px;
+}
+
+/* Botones de acción */
+.materiales-container .btn-icon {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+    .materiales-container .btn-icon svg {
+        width: 24px;
+        height: 24px;
+        color: #2C5F5D;
+    }
+
+    .materiales-container .btn-icon:active {
+        transform: scale(0.9);
+    }
+
+.materiales-container .btn-delete svg {
+    color: #C17B7B;
+}
+
+/* ============================================
+   PRESUPUESTO
+   ============================================ */
+
+.materiales-container .presupuesto-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.materiales-container .presupuesto-field {
+    display: flex;
+    flex-direction: column;
+}
+
+    .materiales-container .presupuesto-field label {
+        color: #2C5F5D;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+.materiales-container .presupuesto-value {
+    background: #D9E5E3;
+    border-radius: 8px;
+    padding: 16px 12px;
+    font-size: 15px;
+    color: #2C5F5D;
+    font-weight: 500;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+}
+
+/* ============================================
+   MENSAJES
+   ============================================ */
+
+.materiales-container .error-message {
+    background: rgba(193, 123, 123, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    color: #8B3A3A;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.materiales-container .success-message {
+    background: rgba(127, 184, 168, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    color: #2C5F5D;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ============================================
+   BOTONES DE NAVEGACIÓN (4 BOTONES)
+   ============================================ */
+
+.materiales-container .nav-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.materiales-container .nav-btn {
+    background: #7FB8A8;
+    border: none;
+    border-radius: 16px;
+    padding: 18px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    color: white;
+}
+
+    .materiales-container .nav-btn.active {
+        background: #5A8276;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        transform: scale(1.05);
+    }
+
+    .materiales-container .nav-btn:not(.active):active {
+        transform: scale(0.96);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .materiales-container .nav-btn svg {
+        width: 36px;
+        height: 36px;
+        color: white;
+        stroke-width: 2;
+    }
+
+    .materiales-container .nav-btn span {
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+/* ============================================
+   BOTONES PRINCIPALES
+   ============================================ */
+
+.materiales-container .action-buttons {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.materiales-container .btn-confirmar,
+.materiales-container .btn-volver {
+    flex: 1;
+    padding: 18px 24px;
+    border: none;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.materiales-container .btn-confirmar {
+    background: #7FB8A8;
+    color: white;
+}
+
+    .materiales-container .btn-confirmar:active {
+        transform: scale(0.96);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+.materiales-container .btn-volver {
+    background: #9BC4BC;
+    color: white;
+}
+
+    .materiales-container .btn-volver:active {
+        transform: scale(0.96);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+/* ============================================
+   MODAL
+   ============================================ */
+
+.materiales-container .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.materiales-container .modal-container {
+    background: white;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.materiales-container .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+    .materiales-container .modal-header h3 {
+        margin: 0;
+        color: #2C5F5D;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+.materiales-container .btn-close-modal {
+    background: transparent;
+    border: none;
+    font-size: 32px;
+    color: #9CA3AF;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+    .materiales-container .btn-close-modal:hover {
+        color: #6B7280;
+    }
+
+.materiales-container .modal-body {
+    padding: 24px;
+}
+
+.materiales-container .modal-field {
+    margin-bottom: 20px;
+}
+
+    .materiales-container .modal-field label {
+        display: block;
+        color: #2C5F5D;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .materiales-container .modal-field input,
+    .materiales-container .modal-field select {
+        width: 100%;
+        background: #F3F4F6;
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 15px;
+        color: #2C5F5D;
+        box-sizing: border-box;
+    }
+
+        .materiales-container .modal-field input:focus,
+        .materiales-container .modal-field select:focus {
+            outline: none;
+            border-color: #7FB8A8;
+            box-shadow: 0 0 0 3px rgba(127, 184, 168, 0.1);
+        }
+
+    .materiales-container .modal-field select {
+        -webkit-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%232C5F5D' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 36px;
+    }
+
+.materiales-container .validation-message {
+    color: #C17B7B;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.materiales-container .modal-footer {
+    display: flex;
+    gap: 12px;
+    padding: 20px 24px;
+    border-top: 1px solid #E5E7EB;
+}
+
+.materiales-container .btn-modal-cancelar,
+.materiales-container .btn-modal-guardar {
+    flex: 1;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.materiales-container .btn-modal-cancelar {
+    background: #F3F4F6;
+    color: #6B7280;
+}
+
+    .materiales-container .btn-modal-cancelar:hover {
+        background: #E5E7EB;
+    }
+
+.materiales-container .btn-modal-guardar {
+    background: #7FB8A8;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .materiales-container .btn-modal-guardar:hover:not(:disabled) {
+        background: #6FA498;
+    }
+
+    .materiales-container .btn-modal-guardar:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+/* ============================================
+   RESPONSIVE - TABLETS
+   ============================================ */
+
+@media (min-width: 768px) {
+    .materiales-container .form-content {
+        padding: 24px 32px 32px 32px;
+    }
+
+    .materiales-container .grid-header,
+    .materiales-container .grid-row {
+        grid-template-columns: 80px 120px 1fr 120px;
+        gap: 12px;
+    }
+
+    .materiales-container .grid-col {
+        font-size: 15px;
+    }
+
+    .materiales-container .grid-cell {
+        font-size: 15px;
+        min-height: 60px;
+    }
+
+    .materiales-container .nav-buttons {
+        gap: 16px;
+        margin: 32px 0;
+    }
+
+    .materiales-container .nav-btn {
+        padding: 22px 12px;
+    }
+
+        .materiales-container .nav-btn svg {
+            width: 42px;
+            height: 42px;
+        }
+
+        .materiales-container .nav-btn span {
+            font-size: 13px;
+        }
+
+    .materiales-container .action-buttons {
+        gap: 24px;
+        margin-top: 32px;
+    }
+
+    .materiales-container .btn-confirmar,
+    .materiales-container .btn-volver {
+        padding: 20px 32px;
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 580px) {
+    .materiales-container .grid-header,
+    .materiales-container .grid-row {
+        grid-template-columns: 50px 80px 1fr 90px;
+        gap: 6px;
+    }
+
+    .materiales-container .grid-cell {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .materiales-container .nav-buttons {
+        gap: 8px;
+    }
+
+    .materiales-container .nav-btn {
+        padding: 14px 6px;
+    }
+
+        .materiales-container .nav-btn svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .materiales-container .nav-btn span {
+            font-size: 11px;
+        }
+}

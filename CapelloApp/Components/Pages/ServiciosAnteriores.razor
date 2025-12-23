@@ -1,0 +1,111 @@
+﻿@page "/servicios-anteriores"
+@using CapelloApp.Services.Interfaces
+@using CapelloApp.Data.Models
+@inject IOrdenServicioService OrdenServicioService
+@inject NavigationManager Navigation
+
+<PageTitle>Servicios Anteriores</PageTitle>
+
+<div class="servicios-anteriores-container">
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <img src="images/logo-softcrates.png" alt="Softcrates" />
+        </div>
+        <div class="header-title">Servicios<br />Anteriores</div>
+        <div class="header-badge">Servicio<br />Tecnico</div>
+    </div>
+
+    <!-- Título principal -->
+    <div class="main-title">
+        Servicios Técnicos Finalizados
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="loading-container">
+            <div class="spinner"></div>
+            <p>Cargando...</p>
+        </div>
+    }
+    else if (!serviciosAnteriores.Any())
+    {
+        <div class="empty-state">
+            <p>No hay servicios técnicos finalizados</p>
+        </div>
+        <!-- Botón Volver -->
+        <div class="action-buttons">
+            <button class="btn-volver" @onclick="Volver">
+                Volver
+            </button>
+        </div>
+    }
+    else
+    {
+        <!-- Grid de servicios -->
+        <div class="st-grid">
+            <!-- Headers -->
+            <div class="grid-header">
+                <div class="grid-col">Dominio</div>
+                <div class="grid-col">Numero Serie</div>
+                <div class="grid-col">Cliente</div>
+            </div>
+
+            <!-- Filas de datos -->
+            @foreach (var servicio in serviciosAnteriores)
+            {
+                <div class="grid-row" @onclick="() => VerDetalleServicio(servicio)">
+                    <div class="grid-cell">@servicio.Dominio</div>
+                    <div class="grid-cell">@servicio.NumeroSerie</div>
+                    <div class="grid-cell">@servicio.Cliente</div>
+                </div>
+            }
+        </div>
+
+        <!-- Botón Volver -->
+        <div class="action-buttons">
+            <button class="btn-volver" @onclick="Volver">
+                Volver
+            </button>
+        </div>
+    }
+</div>
+
+@code {
+    private List<OrdenServicioDto> serviciosAnteriores = new();
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CargarServicios();
+    }
+
+    private async Task CargarServicios()
+    {
+        isLoading = true;
+        try
+        {
+            var servicios = await OrdenServicioService.ObtenerServiciosAnterioresAsync();
+            serviciosAnteriores = servicios.ToList();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al cargar servicios anteriores: {ex.Message}");
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void VerDetalleServicio(OrdenServicioDto servicio)
+    {
+        // Navegar a la vista de edición del servicio (solo lectura)
+        Navigation.NavigateTo($"/orden-servicio/editar/{servicio.Cemcbt}/{servicio.Nrocbt}");
+    }
+
+    private void Volver()
+    {
+        Navigation.NavigateTo("/listado-orden-servicio");
+    }
+}

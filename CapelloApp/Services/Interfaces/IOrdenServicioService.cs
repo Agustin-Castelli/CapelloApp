@@ -1,0 +1,20 @@
+﻿using CapelloApp.Data.Models;
+using CapelloApp.Data.Models.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CapelloApp.Services.Interfaces
+{
+    public interface IOrdenServicioService
+    {
+        Task<IEnumerable<OrdenServicioDto>> ObtenerServiciosTecnicosAsync();
+        Task<OrdenServicioDetailDto?> ObtenerPorIdAsync(int cemcbt, int nrocbt);
+        Task<int> CrearOrdenServicioAsync(OrdenServicioCreateDto dto);
+        Task<bool> ActualizarOrdenServicioAsync(OrdenServicioUpdateDto dto);
+        Task<IEnumerable<Cliente>> ObtenerClientesAsync();
+        Task<IEnumerable<OrdenServicioDto>> ObtenerServiciosAnterioresAsync();
+    }
+}

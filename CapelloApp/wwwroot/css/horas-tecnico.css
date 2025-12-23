@@ -1,0 +1,567 @@
+﻿/* ============================================
+   HORAS TÉCNICO - MOBILE/TABLET
+   ============================================ */
+
+.horas-tecnico-container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #9BC4BC 0%, #B8D4CE 100%);
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+    /* ============================================
+   HEADER
+   ============================================ */
+
+    .horas-tecnico-container .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 24px;
+        background: transparent;
+    }
+
+    .horas-tecnico-container .logo img {
+        height: 60px;
+        width: auto;
+    }
+
+    .horas-tecnico-container .header-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: #2C5F5D;
+        letter-spacing: -0.5px;
+    }
+
+    .horas-tecnico-container .header-badge {
+        background: #7FB8A8;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    /* ============================================
+   LOADING
+   ============================================ */
+
+    .horas-tecnico-container .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 24px;
+        color: white;
+    }
+
+    .horas-tecnico-container .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin-horas 1s linear infinite;
+        margin-bottom: 16px;
+    }
+
+    .horas-tecnico-container .spinner-sm {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin-horas 1s linear infinite;
+        margin-right: 8px;
+    }
+
+@keyframes spin-horas {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   CONTENIDO
+   ============================================ */
+
+.horas-tecnico-container .form-content {
+    flex: 1;
+    padding: 20px 24px 24px 24px;
+}
+
+.horas-tecnico-container .agregar-section {
+    margin-bottom: 16px;
+}
+
+.horas-tecnico-container .btn-agregar {
+    background: #7FB8A8;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+    .horas-tecnico-container .btn-agregar svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .horas-tecnico-container .btn-agregar:active {
+        transform: scale(0.96);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+.horas-tecnico-container .empty-state {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 40px 24px;
+    text-align: center;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   GRILLA DE TÉCNICOS
+   ============================================ */
+
+.horas-tecnico-container .tecnicos-grid {
+    margin-bottom: 20px;
+}
+
+.horas-tecnico-container .grid-header {
+    display: grid;
+    grid-template-columns: 1fr 150px 100px;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.horas-tecnico-container .grid-col {
+    color: #2C5F5D;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px;
+}
+
+.horas-tecnico-container .grid-row {
+    display: grid;
+    grid-template-columns: 1fr 150px 100px;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.horas-tecnico-container .grid-cell {
+    background: #D9E5E3;
+    border-radius: 8px;
+    padding: 16px 12px;
+    font-size: 14px;
+    color: #2C5F5D;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    word-break: break-word;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.horas-tecnico-container .grid-cell-horas {
+    justify-content: center;
+}
+
+.horas-tecnico-container .grid-cell-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    padding: 8px;
+}
+
+.horas-tecnico-container .btn-icon {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+    .horas-tecnico-container .btn-icon svg {
+        width: 24px;
+        height: 24px;
+        color: #2C5F5D;
+    }
+
+    .horas-tecnico-container .btn-icon:active {
+        transform: scale(0.9);
+    }
+
+.horas-tecnico-container .btn-delete svg {
+    color: #C17B7B;
+}
+
+/* ============================================
+   MENSAJES
+   ============================================ */
+
+.horas-tecnico-container .error-message {
+    background: rgba(193, 123, 123, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    color: #8B3A3A;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.horas-tecnico-container .success-message {
+    background: rgba(127, 184, 168, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    color: #2C5F5D;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ============================================
+   BOTONES DE NAVEGACIÓN (4 BOTONES)
+   ============================================ */
+
+.horas-tecnico-container .nav-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.horas-tecnico-container .nav-btn {
+    background: #7FB8A8;
+    border: none;
+    border-radius: 16px;
+    padding: 18px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    color: white;
+}
+
+    .horas-tecnico-container .nav-btn.active {
+        background: #5A8276;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        transform: scale(1.05);
+    }
+
+    .horas-tecnico-container .nav-btn:not(.active):active {
+        transform: scale(0.96);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .horas-tecnico-container .nav-btn svg {
+        width: 36px;
+        height: 36px;
+        color: white;
+        stroke-width: 2;
+    }
+
+    .horas-tecnico-container .nav-btn span {
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+/* ============================================
+   BOTONES PRINCIPALES
+   ============================================ */
+
+.horas-tecnico-container .action-buttons {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.horas-tecnico-container .btn-confirmar,
+.horas-tecnico-container .btn-volver {
+    flex: 1;
+    padding: 18px 24px;
+    border: none;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.horas-tecnico-container .btn-confirmar {
+    background: #7FB8A8;
+    color: white;
+}
+
+    .horas-tecnico-container .btn-confirmar:active {
+        transform: scale(0.96);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+.horas-tecnico-container .btn-volver {
+    background: #9BC4BC;
+    color: white;
+}
+
+    .horas-tecnico-container .btn-volver:active {
+        transform: scale(0.96);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+/* ============================================
+   MODAL
+   ============================================ */
+
+.horas-tecnico-container .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.horas-tecnico-container .modal-container {
+    background: white;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.horas-tecnico-container .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+    .horas-tecnico-container .modal-header h3 {
+        margin: 0;
+        color: #2C5F5D;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+.horas-tecnico-container .btn-close-modal {
+    background: transparent;
+    border: none;
+    font-size: 32px;
+    color: #9CA3AF;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+    .horas-tecnico-container .btn-close-modal:hover {
+        color: #6B7280;
+    }
+
+.horas-tecnico-container .modal-body {
+    padding: 24px;
+}
+
+.horas-tecnico-container .modal-field {
+    margin-bottom: 20px;
+}
+
+    .horas-tecnico-container .modal-field label {
+        display: block;
+        color: #2C5F5D;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .horas-tecnico-container .modal-field input {
+        width: 100%;
+        background: #F3F4F6;
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 15px;
+        color: #2C5F5D;
+        box-sizing: border-box;
+    }
+
+        .horas-tecnico-container .modal-field input:focus {
+            outline: none;
+            border-color: #7FB8A8;
+            box-shadow: 0 0 0 3px rgba(127, 184, 168, 0.1);
+        }
+
+.horas-tecnico-container .validation-message {
+    color: #C17B7B;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.horas-tecnico-container .modal-footer {
+    display: flex;
+    gap: 12px;
+    padding: 20px 24px;
+    border-top: 1px solid #E5E7EB;
+}
+
+.horas-tecnico-container .btn-modal-cancelar,
+.horas-tecnico-container .btn-modal-guardar {
+    flex: 1;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.horas-tecnico-container .btn-modal-cancelar {
+    background: #F3F4F6;
+    color: #6B7280;
+}
+
+    .horas-tecnico-container .btn-modal-cancelar:hover {
+        background: #E5E7EB;
+    }
+
+.horas-tecnico-container .btn-modal-guardar {
+    background: #7FB8A8;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .horas-tecnico-container .btn-modal-guardar:hover:not(:disabled) {
+        background: #6FA498;
+    }
+
+    .horas-tecnico-container .btn-modal-guardar:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+/* ============================================
+   RESPONSIVE - TABLETS
+   ============================================ */
+
+@media (min-width: 768px) {
+    .horas-tecnico-container .form-content {
+        padding: 24px 32px 32px 32px;
+    }
+
+    .horas-tecnico-container .grid-header,
+    .horas-tecnico-container .grid-row {
+        grid-template-columns: 1fr 180px 120px;
+        gap: 12px;
+    }
+
+    .horas-tecnico-container .grid-col {
+        font-size: 15px;
+    }
+
+    .horas-tecnico-container .grid-cell {
+        font-size: 15px;
+        min-height: 60px;
+    }
+
+    .horas-tecnico-container .nav-buttons {
+        gap: 16px;
+        margin: 32px 0;
+    }
+
+    .horas-tecnico-container .nav-btn {
+        padding: 22px 12px;
+    }
+
+        .horas-tecnico-container .nav-btn svg {
+            width: 42px;
+            height: 42px;
+        }
+
+        .horas-tecnico-container .nav-btn span {
+            font-size: 13px;
+        }
+
+    .horas-tecnico-container .action-buttons {
+        gap: 24px;
+        margin-top: 32px;
+    }
+
+    .horas-tecnico-container .btn-confirmar,
+    .horas-tecnico-container .btn-volver {
+        padding: 20px 32px;
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 580px) {
+    .horas-tecnico-container .grid-header,
+    .horas-tecnico-container .grid-row {
+        grid-template-columns: 1fr 120px 90px;
+        gap: 6px;
+    }
+
+    .horas-tecnico-container .grid-cell {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .horas-tecnico-container .nav-buttons {
+        gap: 8px;
+    }
+
+    .horas-tecnico-container .nav-btn {
+        padding: 14px 6px;
+    }
+
+        .horas-tecnico-container .nav-btn svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .horas-tecnico-container .nav-btn span {
+            font-size: 11px;
+        }
+}
