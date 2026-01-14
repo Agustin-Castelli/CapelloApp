@@ -25,5 +25,6 @@ namespace CapelloApp.Data.Models
         public string? ModeloMotor { get; set; }
         public string? NumSerieMotor { get; set; }
         public int? TipoServicio { get; set; }
+        public string ServicioTerminado { get; set; } = "N";
     }
 }

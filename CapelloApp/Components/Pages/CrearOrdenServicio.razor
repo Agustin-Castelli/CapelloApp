@@ -103,7 +103,14 @@
                 <div class="form-row">
                     <div class="form-field form-field-full">
                         <label for="tipoServicio">Tipo Serv</label>
-                        <InputNumber id="tipoServicio" @bind-Value="modelo.TipoServicio" placeholder="" />
+                        <InputSelect id="tipoServicio" @bind-Value="modelo.TipoServicio">
+                            <option value="0">-- Seleccione --</option>
+                            @foreach (var tipo in tiposDeServicio)
+                            {
+                                <option value="@tipo.TipoServ">@tipo.TipoServDescrip</option>
+                            }
+                        </InputSelect>
+                        <ValidationMessage For="@(() => modelo.TipoServicio)" />
                     </div>
                 </div>
 
@@ -226,6 +233,7 @@
     private bool mostrarModalFinalizar = false;
     private bool isFinalizando = false;
     private bool esServicioTerminado = false;
+    private List<TipoServicioDto> tiposDeServicio = new();
 
     private bool EsModoEdicion => Cemcbt > 0 && Nrocbt > 0;
 
@@ -239,15 +247,35 @@
         isLoading = true;
         try
         {
+            Console.WriteLine("=== INICIO CargarDatos ===");
+
             // Cargar lista de clientes
+            Console.WriteLine("1. Cargando clientes...");
             clientes = (await OrdenServicioService.ObtenerClientesAsync()).ToList();
+            Console.WriteLine($"   Clientes cargados: {clientes.Count}");
+
+            // Cargar lista de tipos de servicio
+            Console.WriteLine("2. Cargando tipos de servicio...");
+            tiposDeServicio = (await OrdenServicioService.ObtenerTiposDeServicioAsync()).ToList();
+            Console.WriteLine($"   Tipos cargados: {tiposDeServicio.Count}");
 
             // Si es edición, cargar datos existentes
             if (EsModoEdicion)
             {
+                Console.WriteLine($"3. Modo edición - Cemcbt: {Cemcbt}, Nrocbt: {Nrocbt}");
+                Console.WriteLine("   Llamando a ObtenerPorIdAsync...");
+
                 var orden = await OrdenServicioService.ObtenerPorIdAsync(Cemcbt, Nrocbt);
+
+                Console.WriteLine($"   Orden obtenida: {(orden != null ? "SI" : "NO")}");
+
                 if (orden != null)
                 {
+                    Console.WriteLine($"   - NumeroSerie: {orden.NumeroSerie}");
+                    Console.WriteLine($"   - Dominio: {orden.Dominio}");
+                    Console.WriteLine($"   - IdCliente: {orden.IdCliente}");
+
+                    Console.WriteLine("   Creando FormularioModel...");
                     modelo = new FormularioModel
                     {
                         Cemcbt = orden.Cemcbt,
@@ -263,23 +291,42 @@
                         NumSerieMotor = orden.NumSerieMotor,
                         TipoServicio = orden.TipoServicio
                     };
+                    Console.WriteLine("   FormularioModel creado OK");
 
                     // Verificar si el servicio ya está terminado
-                    esServicioTerminado = orden.ServicioTerminado == "S";
+                    Console.WriteLine("   Verificando ServicioTerminado...");
+                    try
+                    {
+                        esServicioTerminado = orden.ServicioTerminado == "S";
+                        Console.WriteLine($"   ServicioTerminado: {orden.ServicioTerminado}");
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine($"   ERROR al acceder a ServicioTerminado: {ex.Message}");
+                        esServicioTerminado = false;
+                    }
                 }
                 else
                 {
+                    Console.WriteLine("   ERROR: Orden es NULL");
                     mensajeError = "No se encontró la orden de servicio";
                 }
             }
+
+            Console.WriteLine("=== FIN CargarDatos OK ===");
         }
         catch (Exception ex)
         {
+            Console.WriteLine($"=== ERROR en CargarDatos ===");
+            Console.WriteLine($"Tipo: {ex.GetType().Name}");
+            Console.WriteLine($"Mensaje: {ex.Message}");
+            Console.WriteLine($"StackTrace: {ex.StackTrace}");
             mensajeError = $"Error al cargar datos: {ex.Message}";
         }
         finally
         {
             isLoading = false;
+            Console.WriteLine("=== isLoading = false ===");
         }
     }
 
@@ -306,7 +353,8 @@
                     NumSerieCompresor = modelo.NumSerieCompresor,
                     ModeloMotor = modelo.ModeloMotor,
                     NumSerieMotor = modelo.NumSerieMotor,
-                    TipoServicio = modelo.TipoServicio
+                    TipoServicio = modelo.TipoServicio,
+                    ServicioTerminado = esServicioTerminado ? "S" : "N"
                 };
 
                 var resultado = await OrdenServicioService.ActualizarOrdenServicioAsync(updateDto);

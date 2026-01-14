@@ -41,36 +41,115 @@ namespace CapelloApp.Data.Repositories
             return await connection.QueryAsync<OrdenServicioDto>(query);
         }
 
+        //public async Task<OrdenServicioDetailDto?> GetByIdAsync(int cemcbt, int nrocbt)
+        //{
+        //    using var connection = new SqlConnection(_connectionString);
+
+        //    var query = @"
+        //    SELECT 
+        //        os.cemcbt AS Cemcbt,
+        //        os.nrocbt AS Nrocbt,
+        //        os.numeroSerie AS NumeroSerie,
+        //        u.dominio AS Dominio,
+        //        CAST(u.cliente AS INT) AS IdCliente,
+        //        c.nombre AS ClienteNombre,
+        //        os.modeloEquipo AS ModeloEquipo,
+        //        os.vehiculo AS Vehiculo,
+        //        os.modeloCompresor AS ModeloCompresor,
+        //        os.numSerieCompresor AS NumSerieCompresor,
+        //        os.modeloMotor AS ModeloMotor,
+        //        os.numSerieMotor AS NumSerieMotor,
+        //        os.TipoServicio AS TipoServicio,
+        //        os.servicioTerminado AS ServicioTerminado
+        //    FROM OrdenServicio os
+        //    INNER JOIN unidades u ON os.cemcbt = u.cemcbt AND os.nrocbt = u.nrocbt
+        //    LEFT JOIN clientes c ON CAST(u.cliente AS INT) = c.idCliente
+        //    WHERE os.cemcbt = @Cemcbt AND os.nrocbt = @Nrocbt";
+
+        //    return await connection.QueryFirstOrDefaultAsync<OrdenServicioDetailDto>(
+        //        query,
+        //        new { Cemcbt = cemcbt, Nrocbt = nrocbt }
+        //    );
+        //}
+
+
+
+        // METODO GetById DE PRUEBA PARA DIAGNOSTICAR ERROR DE EDICION DE UN ST EN TELEFONO CONECTADO A LA RED
         public async Task<OrdenServicioDetailDto?> GetByIdAsync(int cemcbt, int nrocbt)
         {
             using var connection = new SqlConnection(_connectionString);
 
-            var query = @"
+            try
+            {
+                // QUERY 1: Obtener datos de OrdenServicio
+                var queryOrden = @"
             SELECT 
-                os.cemcbt AS Cemcbt,
-                os.nrocbt AS Nrocbt,
-                os.numeroSerie AS NumeroSerie,
-                u.dominio AS Dominio,
-                CAST(u.cliente AS INT) AS IdCliente,
-                c.nombre AS ClienteNombre,
-                os.modeloEquipo AS ModeloEquipo,
-                os.vehiculo AS Vehiculo,
-                os.modeloCompresor AS ModeloCompresor,
-                os.numSerieCompresor AS NumSerieCompresor,
-                os.modeloMotor AS ModeloMotor,
-                os.numSerieMotor AS NumSerieMotor,
-                os.TipoServicio AS TipoServicio,
-                os.servicioTerminado AS ServicioTerminado
-            FROM OrdenServicio os
-            INNER JOIN unidades u ON os.cemcbt = u.cemcbt AND os.nrocbt = u.nrocbt
-            LEFT JOIN clientes c ON CAST(u.cliente AS INT) = c.idCliente
-            WHERE os.cemcbt = @Cemcbt AND os.nrocbt = @Nrocbt";
+                cemcbt AS Cemcbt,
+                nrocbt AS Nrocbt,
+                numeroSerie AS NumeroSerie,
+                modeloEquipo AS ModeloEquipo,
+                vehiculo AS Vehiculo,
+                modeloCompresor AS ModeloCompresor,
+                numSerieCompresor AS NumSerieCompresor,
+                modeloMotor AS ModeloMotor,
+                numSerieMotor AS NumSerieMotor,
+                TipoServicio AS TipoServicio,
+                servicioTerminado AS ServicioTerminado
+            FROM OrdenServicio WITH (NOLOCK)
+            WHERE cemcbt = @Cemcbt AND nrocbt = @Nrocbt";
 
-            return await connection.QueryFirstOrDefaultAsync<OrdenServicioDetailDto>(
-                query,
-                new { Cemcbt = cemcbt, Nrocbt = nrocbt }
-            );
+                var orden = await connection.QueryFirstOrDefaultAsync<OrdenServicioDetailDto>(
+                    queryOrden,
+                    new { Cemcbt = cemcbt, Nrocbt = nrocbt }
+                );
+
+                if (orden == null)
+                    return null;
+
+                // QUERY 2: Obtener datos de Unidades
+                var queryUnidad = @"
+            SELECT 
+                dominio AS Dominio,
+                CAST(cliente AS INT) AS IdCliente
+            FROM unidades WITH (NOLOCK)
+            WHERE cemcbt = @Cemcbt AND nrocbt = @Nrocbt";
+
+                var unidad = await connection.QueryFirstOrDefaultAsync<dynamic>(
+                    queryUnidad,
+                    new { Cemcbt = cemcbt, Nrocbt = nrocbt }
+                );
+
+                if (unidad != null)
+                {
+                    orden.Dominio = unidad.Dominio ?? "";
+                    orden.IdCliente = unidad.IdCliente;
+
+                    // QUERY 3: Obtener nombre del cliente
+                    if (orden.IdCliente > 0)
+                    {
+                        var queryCliente = @"
+                    SELECT nombre 
+                    FROM clientes WITH (NOLOCK)
+                    WHERE idCliente = @IdCliente";
+
+                        orden.ClienteNombre = await connection.QueryFirstOrDefaultAsync<string>(
+                            queryCliente,
+                            new { IdCliente = orden.IdCliente }
+                        ) ?? "";
+                    }
+                }
+
+                return orden;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"ERROR en GetByIdAsync: {ex.Message}");
+                throw;
+            }
         }
+
+
+
 
         public async Task<int> CreateAsync(OrdenServicioCreateDto dto)
         {
@@ -132,62 +211,150 @@ namespace CapelloApp.Data.Repositories
             }
         }
 
+        //public async Task<bool> UpdateAsync(OrdenServicioUpdateDto dto)
+        //{
+        //    using var connection = new SqlConnection(_connectionString);
+        //    await connection.OpenAsync();
+        //    using var transaction = connection.BeginTransaction();
+
+        //    try
+        //    {
+        //        // 1. Actualizar OrdenServicio
+        //        var updateOrdenQuery = @"
+        //        UPDATE OrdenServicio 
+        //        SET numeroSerie = @NumeroSerie,
+        //            modeloEquipo = @ModeloEquipo,
+        //            vehiculo = @Vehiculo,
+        //            modeloCompresor = @ModeloCompresor,
+        //            numSerieCompresor = @NumSerieCompresor,
+        //            modeloMotor = @ModeloMotor,
+        //            numSerieMotor = @NumSerieMotor,
+        //            TipoServicio = @TipoServicio,
+        //            servicioTerminado = @ServicioTerminado
+        //        WHERE cemcbt = @Cemcbt AND nrocbt = @Nrocbt";
+
+        //        var rowsAffected = await connection.ExecuteAsync(updateOrdenQuery, dto, transaction, commandTimeout: 60);
+
+        //        if (rowsAffected == 0)
+        //        {
+        //            transaction.Rollback();
+        //            return false;
+        //        }
+
+        //        // 2. Actualizar Unidades
+        //        var updateUnidadQuery = @"
+        //        UPDATE unidades 
+        //        SET numeroSerie = @NumeroSerie,
+        //            dominio = @Dominio,
+        //            cliente = @Cliente
+        //        WHERE cemcbt = @Cemcbt AND nrocbt = @Nrocbt";
+
+        //        await connection.ExecuteAsync(updateUnidadQuery, new
+        //        {
+        //            dto.NumeroSerie,
+        //            dto.Dominio,
+        //            Cliente = dto.IdCliente.ToString(),
+        //            dto.Cemcbt,
+        //            dto.Nrocbt
+        //        }, transaction, commandTimeout: 60);
+
+        //        transaction.Commit();
+        //        return true;
+        //    }
+        //    catch
+        //    {
+        //        transaction.Rollback();
+        //        throw;
+        //    }
+        //}
+
+
+        // METODO UpdateAsync MODIFICADO PARA PRUEBAS EN PRE PRODUCCION CON TELEFONO CONECTADO A LA RED
+
         public async Task<bool> UpdateAsync(OrdenServicioUpdateDto dto)
         {
+            Console.WriteLine("=== INICIO UpdateAsync (SIN TRANSACCIÓN) ===");
+            Console.WriteLine($"Cemcbt: {dto.Cemcbt}, Nrocbt: {dto.Nrocbt}");
+
             using var connection = new SqlConnection(_connectionString);
-            await connection.OpenAsync();
-            using var transaction = connection.BeginTransaction();
 
             try
             {
-                // 1. Actualizar OrdenServicio
-                var updateOrdenQuery = @"
-                UPDATE OrdenServicio 
-                SET numeroSerie = @NumeroSerie,
-                    modeloEquipo = @ModeloEquipo,
-                    vehiculo = @Vehiculo,
-                    modeloCompresor = @ModeloCompresor,
-                    numSerieCompresor = @NumSerieCompresor,
-                    modeloMotor = @ModeloMotor,
-                    numSerieMotor = @NumSerieMotor,
-                    TipoServicio = @TipoServicio,
-                    servicioTerminado = @ServicioTerminado
-                WHERE cemcbt = @Cemcbt AND nrocbt = @Nrocbt";
+                Console.WriteLine("1. Abriendo conexión...");
+                await connection.OpenAsync();
+                Console.WriteLine("   Conexión abierta OK");
 
-                var rowsAffected = await connection.ExecuteAsync(updateOrdenQuery, dto, transaction);
+                // 1. Actualizar OrdenServicio (SIN TRANSACCIÓN)
+                Console.WriteLine("2. Actualizando OrdenServicio...");
+                var updateOrdenQuery = @"
+            UPDATE OrdenServicio WITH (ROWLOCK)
+            SET numeroSerie = @NumeroSerie,
+                modeloEquipo = @ModeloEquipo,
+                vehiculo = @Vehiculo,
+                modeloCompresor = @ModeloCompresor,
+                numSerieCompresor = @NumSerieCompresor,
+                modeloMotor = @ModeloMotor,
+                numSerieMotor = @NumSerieMotor,
+                TipoServicio = @TipoServicio,
+                servicioTerminado = @ServicioTerminado
+            WHERE cemcbt = @Cemcbt AND nrocbt = @Nrocbt";
+
+                var rowsAffected = await connection.ExecuteAsync(
+                    updateOrdenQuery,
+                    dto,
+                    commandTimeout: 120
+                );
+
+                Console.WriteLine($"   OrdenServicio actualizada: {rowsAffected} filas");
 
                 if (rowsAffected == 0)
                 {
-                    transaction.Rollback();
+                    Console.WriteLine("   ERROR: No se actualizó ninguna fila en OrdenServicio");
                     return false;
                 }
 
                 // 2. Actualizar Unidades
+                Console.WriteLine("3. Actualizando Unidades...");
                 var updateUnidadQuery = @"
-                UPDATE unidades 
-                SET numeroSerie = @NumeroSerie,
-                    dominio = @Dominio,
-                    cliente = @Cliente
-                WHERE cemcbt = @Cemcbt AND nrocbt = @Nrocbt";
+            UPDATE unidades WITH (ROWLOCK)
+            SET numeroSerie = @NumeroSerie,
+                dominio = @Dominio,
+                cliente = @Cliente
+            WHERE cemcbt = @Cemcbt AND nrocbt = @Nrocbt";
 
-                await connection.ExecuteAsync(updateUnidadQuery, new
+                var unidadParams = new
                 {
                     dto.NumeroSerie,
                     dto.Dominio,
                     Cliente = dto.IdCliente.ToString(),
                     dto.Cemcbt,
                     dto.Nrocbt
-                }, transaction);
+                };
 
-                transaction.Commit();
+                Console.WriteLine($"   Params: Dominio={dto.Dominio}, Cliente={dto.IdCliente}");
+
+                var rowsAffectedUnidad = await connection.ExecuteAsync(
+                    updateUnidadQuery,
+                    unidadParams,
+                    commandTimeout: 120
+                );
+
+                Console.WriteLine($"   Unidades actualizadas: {rowsAffectedUnidad} filas");
+
+                Console.WriteLine("=== FIN UpdateAsync OK ===");
                 return true;
             }
-            catch
+            catch (Exception ex)
             {
-                transaction.Rollback();
+                Console.WriteLine($"=== ERROR en UpdateAsync ===");
+                Console.WriteLine($"Tipo: {ex.GetType().Name}");
+                Console.WriteLine($"Mensaje: {ex.Message}");
+                Console.WriteLine($"StackTrace: {ex.StackTrace}");
                 throw;
             }
         }
+
+
 
         public async Task<IEnumerable<Cliente>> GetAllClientesAsync()
         {

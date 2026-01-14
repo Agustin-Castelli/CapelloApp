@@ -13,10 +13,12 @@ namespace CapelloApp.Services
     public class OrdenServicioService : IOrdenServicioService
     {
         private readonly IOrdenServicioRepository _repository;
+        private readonly ITiposDeServicioRepository _tiposDeServicioRepository;
 
-        public OrdenServicioService(IOrdenServicioRepository repository)
+        public OrdenServicioService(IOrdenServicioRepository repository, ITiposDeServicioRepository tiposDeServicioRepository)
         {
             _repository = repository;
+            _tiposDeServicioRepository = tiposDeServicioRepository;
         }
 
         public async Task<IEnumerable<OrdenServicioDto>> ObtenerServiciosTecnicosAsync()
@@ -50,6 +52,11 @@ namespace CapelloApp.Services
         public async Task<IEnumerable<Cliente>> ObtenerClientesAsync()
         {
             return await _repository.GetAllClientesAsync();
+        }
+
+        public async Task<IEnumerable<TipoServicioDto>> ObtenerTiposDeServicioAsync()
+        {
+            return await _tiposDeServicioRepository.GetAllAsync();
         }
 
         public async Task<IEnumerable<OrdenServicioDto>> ObtenerServiciosAnterioresAsync()

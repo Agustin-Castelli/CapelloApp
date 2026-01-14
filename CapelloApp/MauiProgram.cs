@@ -44,6 +44,7 @@ namespace CapelloApp
             builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
             builder.Services.AddScoped<IServicioRealizadoRepository, ServicioRealizadoRepository>();
             builder.Services.AddScoped<IHorasTecnicoRepository, HorasTecnicoRepository>();
+            builder.Services.AddScoped<ITiposDeServicioRepository, TiposDeServicioRepository>();
 
 
             // Registrar servicios

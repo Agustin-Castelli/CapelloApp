@@ -15,6 +15,7 @@ namespace CapelloApp.Services.Interfaces
         Task<int> CrearOrdenServicioAsync(OrdenServicioCreateDto dto);
         Task<bool> ActualizarOrdenServicioAsync(OrdenServicioUpdateDto dto);
         Task<IEnumerable<Cliente>> ObtenerClientesAsync();
+        Task<IEnumerable<TipoServicioDto>> ObtenerTiposDeServicioAsync();
         Task<IEnumerable<OrdenServicioDto>> ObtenerServiciosAnterioresAsync();
         Task<bool> MarcarComoTerminadoAsync(int cemcbt, int nrocbt);
     }
